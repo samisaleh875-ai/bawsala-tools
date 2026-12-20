@@ -71,7 +71,7 @@ function searchUI(inpId,resId,lang){
         if(w.length>1){var hit=w.filter(function(x){return k.indexOf(x)>-1||n.indexOf(x)>-1;}).length;if(hit>0)return 4+(w.length-hit);}
         return 9;
       }
-      hits=d.map(function(t){return {t:t,s:score(t)};}).filter(function(x){return x.s<2;})
+      hits=d.map(function(t){return {t:t,s:score(t)};}).filter(function(x){return x.s<4;})
             .sort(function(a,b){return a.s-b.s||a.t.n.length-b.t.n.length;}).slice(0,6).map(function(x){return x.t;});
       sel=-1;paint();res.style.display='block';place();inp.setAttribute('aria-expanded','true');
     },lang);
