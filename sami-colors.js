@@ -52,7 +52,7 @@
   function build() {
     if (document.getElementById('sc-colorbtn')) return;
     // ممنوع زرارين ألوان جنب بعض: لو الموقع عنده زرار ألوان بتاعه، منعملش بتاعنا
-    var own = document.querySelector('[data-colors-icon],#colorsbtn,.colorsbtn,#palette-btn,.palette-btn,#nx-colors,[data-palette],.si-theme-btn,.si-site-ico,.sami-theme-btn,#stdColors,.stdhdr-colors');
+    var own = document.querySelector('[data-colors-icon],#colorsbtn,.colorsbtn,#palette-btn,.palette-btn,#nx-colors,[data-palette],.si-theme-btn,.si-site-ico,.sami-theme-btn');
     if (own && own.id !== 'sc-colorbtn') return;   // الموقع عنده زرار ألوان بأيقونته — مفيش تكرار
     style();
     var btn = document.createElement('button');
