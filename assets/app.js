@@ -98,6 +98,7 @@ function searchUI(inpId,resId,lang){
 
 /* ---------- filters ---------- */
 var _hay=null;
+var _limit=50,_shown=50;
 function filterGrid(){
   var pr=[].slice.call(document.querySelectorAll('.fpr:checked')).map(function(x){return x.value;});
   var cat=[].slice.call(document.querySelectorAll('.fcat.on')).map(function(x){return x.dataset.c;});
@@ -109,17 +110,34 @@ function filterGrid(){
     var okc=!cat.length||cat.indexOf(c.dataset.c)>-1;
     var oka=!and||!!c.querySelector('a[href*="play.google.com"]');
     var vis=okp&&okc&&oka;
-    c.style.display=vis?'':'none';if(vis)shown++;
+    if(vis){shown++;c.style.display=(shown<=_shown)?'':'none';}
+    else{c.style.display='none';}
   });
   var fc=document.getElementById('fcount');
   if(fc){var tot=cards.length;fc.textContent=shown===tot?'':(shown+' / '+tot);}
+  moreBtn(shown);
 }
-document.addEventListener('change',function(e){if(e.target&&(e.target.classList.contains('fpr')||e.target.id==='fand'))filterGrid();});
+function moreBtn(shown){
+  var b=document.getElementById('allmore');
+  if(!b){
+    var grid=document.getElementById('allgrid');if(!grid)return;
+    var wrap=document.createElement('div');
+    wrap.style.cssText='text-align:center;margin:18px 0 4px';
+    b=document.createElement('button');
+    b.type='button';b.id='allmore';b.className='chip';
+    wrap.appendChild(b);grid.parentNode.insertBefore(wrap,grid.nextSibling);
+    b.addEventListener('click',function(){_shown+=_limit;filterGrid();});
+  }
+  var rest=shown-_shown;
+  if(rest>0){b.style.display='';b.textContent='شوف المزيد ('+rest+' أداة)';}
+  else{b.style.display='none';}
+}
+document.addEventListener('change',function(e){if(e.target&&(e.target.classList.contains('fpr')||e.target.id==='fand')){_shown=_limit;filterGrid();}});
 document.addEventListener('click',function(e){
   var ch=e.target.closest?e.target.closest('.fcat'):null;
-  if(ch){ch.classList.toggle('on');filterGrid();}
+  if(ch){ch.classList.toggle('on');_shown=_limit;filterGrid();}
 });
-document.addEventListener('DOMContentLoaded',function(){themeInit();});
+document.addEventListener('DOMContentLoaded',function(){themeInit();try{filterGrid();}catch(e){}});
 
 /* ---------- compare ---------- */
 function cmpPage(labels,data){
