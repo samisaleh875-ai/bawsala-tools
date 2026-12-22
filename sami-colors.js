@@ -77,7 +77,7 @@
     var panel = document.createElement('div');
     panel.className = 'sc-panel'; panel.hidden = true;
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'لون الموقع');
-    var head = '<div class="sc-head"><img class="sc-face" src="' + icon + '" alt=""><div><b>' + name + '</b><small>اللون والوضع الليلي</small></div></div>';
+    var head = '<div class="sc-head"><span class="sc-face" style="display:block;width:72px;height:72px;border-radius:16px;flex:0 0 auto;background-image:url(\'' + icon + '\');background-size:cover;background-position:center;border:1px solid #e2dccb"></span><div><b>' + name + '</b><small>اللون والوضع الليلي</small></div></div>';
     var dn = '<div class="sc-dn"><button type="button" data-dn="light">نهاري</button><button type="button" data-dn="night">ليلي</button></div>';
     var fs = '<div class="sc-fs"><button type="button" data-fs="0">حجم عادي</button><button type="button" data-fs="1">أكبر</button><button type="button" data-fs="2">الأكبر</button></div>';
     var grid = '<div class="sc-grid">';
