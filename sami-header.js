@@ -37,7 +37,16 @@
     + '.sh-toast{position:fixed;z-index:2147483602;inset-inline-start:50%;transform:translateX(-50%);bottom:24px;background:#14202b;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;line-height:1.6;max-width:calc(100vw - 32px);box-shadow:0 8px 26px rgba(0,0,0,.35);direction:rtl;text-align:right}'
     + '.sh-toast[hidden]{display:none}'
     + '.sami-hdr-own{position:sticky;top:0;z-index:900}';
-  var st = document.createElement('style'); st.id = 'sami-header-css'; st.textContent = CSS;
+  var CSS2 = ''
+    + 'html{--sh-icon:url("' + ICON + '")}'
+    + '.stdhdr-name::before,.sh-brand b::before,.brand::before,.site-name::before,.brand h1::before{'
+    + 'content:"";display:inline-block;width:40px;height:40px;background:var(--sh-icon) center/cover no-repeat;'
+    + 'border-radius:10px;margin-inline-end:8px;vertical-align:middle}'
+    + '#stdColors,[data-sami-colors],.stdhdr-colors,#colorBtn{'
+    + 'background-image:var(--sh-icon)!important;background-size:26px 26px!important;background-repeat:no-repeat!important;'
+    + 'background-position:center!important;border-radius:10px!important}'
+    + '#stdColors>*,[data-sami-colors]>*,.stdhdr-colors>*{opacity:0!important}';
+  var st = document.createElement('style'); st.id = 'sami-header-css'; st.textContent = CSS + CSS2;
   (document.head || document.documentElement).appendChild(st);
 
   var IC = {
@@ -60,15 +69,14 @@
     if (b) return b;
     var old = host.querySelector('.brand') || host.querySelector('h1');
     b = document.createElement('div'); b.className = 'sh-brand';
-    var img = document.createElement('img'); img.src = ICON; img.alt = ''; img.width = 40; img.height = 40;
-    img.onerror = function () { this.style.visibility = 'hidden'; };
+    var img = document.createElement('span'); img.className = 'sh-ico';
     var nm = NAME;
     if (!nm) {
       var h = host.querySelector('h1, .brand h1, .brand h2');
       nm = (h && h.textContent.trim()) || document.title || SITE;
     }
     var t = document.createElement('b'); t.textContent = nm;
-    b.appendChild(img); b.appendChild(t);
+    b.appendChild(t);
     if (old && old !== host) {
       if (old.classList && old.classList.contains('brand')) {
         old.insertBefore(b, old.firstChild);
