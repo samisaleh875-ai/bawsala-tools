@@ -13,7 +13,7 @@
     id: { foot: function (d) { return 'Pengunjung hari ini: ' + d.today + ' · Total kunjungan: ' + d.total + ' · Dari ' + d.countries + ' negara · Unduhan aplikasi: ' + d.dlTotal; } },
     ru: { foot: function (d) { return 'Посетителей сегодня: ' + d.today + ' · Всего посещений: ' + d.total + ' · Из ' + d.countries + ' стран · Загрузок приложения: ' + d.dlTotal; } }
   };
-  var API = 'https://sami-counters.samisaleh875.workers.dev/api/count';
+  var API = '/counts.json';
   var SITE = 'bawsala';
   var KEY = 'bs_internal';
   var lang = (document.documentElement.lang || 'ar').slice(0, 2);

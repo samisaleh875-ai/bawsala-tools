@@ -23,9 +23,8 @@ button{background:#1b2330;color:#cdd6e4;border:1px solid #2a3444;border-radius:1
 button:hover{background:#212b3a}
 .err{color:#ff9b9b}
 </style>
-<link rel="icon" href="/brand/bawsala-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/brand/bawsala-v1/apple-touch-icon.png"><link rel="stylesheet" href="/brand/bawsala-v1/header.css"><meta property="og:image" content="https://bawsala-tools.pages.dev/brand/bawsala-v1/og.jpg"><meta name="twitter:image" content="https://bawsala-tools.pages.dev/brand/bawsala-v1/og.jpg"></head>
-<body>
-<main class="wrap" id="main">
+<link rel="icon" href="/brand/bawsala-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/brand/bawsala-v1/apple-touch-icon.png"><link rel="stylesheet" href="/brand/bawsala-v1/header.css"><meta property="og:image" content="https://bawsala-tools.pages.dev/brand/bawsala-v1/og.jpg"><meta name="twitter:image" content="https://bawsala-tools.pages.dev/brand/bawsala-v1/og.jpg"><script>try{var t=localStorage.getItem("sami:theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="/sami-themes.css?v=1"></head>
+<body><main class="wrap" id="main">
 <h1>بوصلة — إحصاءات خاصة</h1>
 <div class="grid">
   <div class="card"><div class="lbl">زوار اليوم</div><div class="num" id="today">—</div></div>
@@ -36,7 +35,7 @@ button:hover{background:#212b3a}
 </main>
 <script>
 (function(){
-  var API='https://sami-counters.samisaleh875.workers.dev/api/count';
+  var API='/counts.json';
   /* خط أساس التصفير: الأرقام المخزّنة قبل 10 ديسمبر 2026 كانت اختبارات، فالعدّ يبدأ من هنا */
   var BASE={date:'2026-12-11',total:356,today:5,dl:1};
   var KEY=location.pathname.split('/').filter(Boolean).pop();
@@ -67,7 +66,7 @@ button:hover{background:#212b3a}
   setInterval(load,60000);
 })();
 </script>
-<script defer src="/sami-a11y-3.js?v=2.3"></script>
+<script defer src="/sami-a11y-3.js?v=5.0"></script>
 <script src="/sami-actions.js" defer></script>
-<link rel="stylesheet" href="/sami-apps-block.css"><script src="/sami-apps-block.js" defer></script></body>
+<div class="sami-foot-apps" style="text-align:center;padding:10px 12px"><a href="https://sami-apps.pages.dev" style="color:inherit;font-weight:700;text-decoration:underline">تطبيقاتي</a></div></body>
 </html>
