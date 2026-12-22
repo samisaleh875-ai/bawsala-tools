@@ -45,7 +45,15 @@
     + '#stdColors,[data-sami-colors],.stdhdr-colors,#colorBtn{'
     + 'background-image:var(--sh-icon)!important;background-size:26px 26px!important;background-repeat:no-repeat!important;'
     + 'background-position:center!important;border-radius:10px!important}'
-    + '#stdColors>*,[data-sami-colors]>*,.stdhdr-colors>*{opacity:0!important}';
+    + '#stdColors>*,[data-sami-colors]>*,.stdhdr-colors>*{opacity:0!important}'
+    + '#themebtn{background-image:var(--sh-icon)!important;background-size:26px 26px!important;background-repeat:no-repeat!important;'
+    + 'background-position:center!important;border-radius:10px!important}'
+    + '#themebtn>*{opacity:0!important}'
+    + '#stdColors{display:none!important}'
+    + '.stdhdr-left{display:flex!important;align-items:center;gap:8px}'
+    + '.stdhdr-left #stdInstall{order:1}'
+    + '.stdhdr-left .sh-lang-link{order:2}'
+    + '.stdhdr-left #themebtn{order:3}';
   var st = document.createElement('style'); st.id = 'sami-header-css'; st.textContent = CSS + CSS2;
   (document.head || document.documentElement).appendChild(st);
 
