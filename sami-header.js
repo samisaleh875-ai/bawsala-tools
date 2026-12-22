@@ -156,7 +156,21 @@
       INFO.install = deferredPrompt ? 'prompt-ready' : (INSTALL ? 'link' : 'manifest');
     } else { INFO.install = INSTALL === 'existing' ? 'existing' : 'no-manifest'; }
 
+    // ترتيب RTL: الألوان أقصى الشمال = آخر عنصر
+    var order = [];
+    for (var ci = tools.children.length - 1; ci >= 0; ci--) order.push(tools.children[ci]);
+    tools.innerHTML = '';
+    order.sort(function (a, b) {
+      function rank(e) {
+        if (e.hasAttribute('data-sami-colors')) return 3;
+        if (e.tagName === 'A') return 2;
+        return 1;
+      }
+      return rank(a) - rank(b);
+    });
+    for (var oi = 0; oi < order.length; oi++) tools.appendChild(order[oi]);
     host.appendChild(tools);
+    paintIcons();
     var langs = document.querySelectorAll('sami-lang,.sami-lang-btn,#samiLang,#samiLangBtn');
     for (var li = 0; li < langs.length; li++) { if (langs[li].parentNode) langs[li].parentNode.removeChild(langs[li]); }
     if (HIDE) {
@@ -168,6 +182,47 @@
     document.documentElement.setAttribute('data-sami-header', '1');
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  function paintIcons() {
+    var h = document.querySelector('header') || document.querySelector('.topbar');
+    if (!h) return;
+    // ١) أيقونة الموقع ٤٠×٤٠ جنب الاسم
+    if (!h.querySelector('.sami-brand-ico')) {
+      var brand = h.querySelector('.sh-brand b, .brand h1, .brand, h1, .site-name');
+      if (brand) {
+        var img = document.createElement('img');
+        img.src = ICON; img.className = 'sami-brand-ico'; img.width = 40; img.height = 40; img.alt = '';
+        img.style.cssText = 'width:40px;height:40px;border-radius:10px;object-fit:cover;margin-inline-end:8px;display:inline-block;vertical-align:middle';
+        if (brand.parentNode) brand.parentNode.insertBefore(img, brand);
+      }
+    }
+    // ٢) زر الألوان ياخد أيقونة الموقع
+    var cb = h.querySelector('[data-sami-colors], #stdColors, #colorBtn');
+    if (cb) {
+      var cur = cb.querySelector('img.sami-cb-ico');
+      if (!cur) {
+        cb.innerHTML = '';
+        var im = document.createElement('img');
+        im.src = ICON; im.className = 'sami-cb-ico'; im.alt = 'الألوان';
+        im.style.cssText = 'width:26px;height:26px;border-radius:7px;object-fit:cover;display:block';
+        cb.appendChild(im);
+      }
+    }
+    // ٣) شيل أزرار الوضع الليلي والمشاركة من الهيدر (الليل والنهار جوه البانل)
+    var btns = h.querySelectorAll('button,a');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.hasAttribute('data-sami-colors') || b.classList.contains('sami-brand-ico')) continue;
+      var lab = (b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('title') || '');
+      if (/الوضع الليلي|النهاري|الليلي|مشاركة|المفضلة|فهرس/.test(lab)) b.style.display = 'none';
+    }
+  }
+  function boot() {
+    build();
+    paintIcons();
+    setTimeout(paintIcons, 800);
+    setTimeout(paintIcons, 2000);
+    try { new MutationObserver(paintIcons).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.__samiHeaderInfo = INFO;
 })();
