@@ -253,6 +253,24 @@
       var kids = tb.children;
       for (var ki = 0; ki < kids.length; ki++) kids[ki].style.setProperty('opacity', '0', 'important');
     }
+    // ٢د) ترتيب الأزرار من الشمال: الألوان · اللغات · تثبيت  (RTL: الأعلى order = الأيسر)
+    var cbEl = h.querySelector('#stdColors, [data-sami-colors]');
+    if (cbEl) {
+      var par = cbEl.parentNode;
+      if (par && par.style) par.style.display = 'flex';
+      cbEl.style.setProperty('order', '3', 'important');
+      var langEl = h.querySelector('.sh-lang-link');
+      if (langEl && cbEl.parentNode !== langEl.parentNode) {
+        langEl.parentNode.insertBefore(cbEl, langEl.nextSibling);
+      }
+      if (langEl) langEl.style.setProperty('order', '2', 'important');
+      var insEl = h.querySelector('#stdInstall');
+      if (insEl) insEl.style.setProperty('order', '1', 'important');
+    }
+    // ٢ج) منع تكرار اسم الموقع: لو المكوّن حاطط براند، اخفي اسم الموقع الأصلي
+    var brandBox = h.querySelector('.sh-brand');
+    var siteName = h.querySelector('.stdhdr-name, .site-name');
+    if (brandBox && siteName) siteName.style.display = 'none';
     // ٣) شيل أزرار الوضع الليلي والمشاركة من الهيدر (الليل والنهار جوه البانل)
     var btns = h.querySelectorAll('button,a');
     for (var i = 0; i < btns.length; i++) {
