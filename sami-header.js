@@ -244,7 +244,9 @@
         tb.setAttribute('data-sami-wired', '1');
         tb.addEventListener('click', function (ev) {
           ev.preventDefault();
-          if (window.SamiColors) window.SamiColors.toggle();
+          var pn = document.querySelector('.sc-panel');
+          if (pn) { pn.hidden = !pn.hidden; }
+          else if (window.SamiColors) window.SamiColors.toggle();
         }, true);
       }
       var kids = tb.children;
