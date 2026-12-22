@@ -240,6 +240,13 @@
       tb.style.setProperty('background-repeat', 'no-repeat', 'important');
       tb.style.setProperty('background-position', 'center', 'important');
       tb.style.setProperty('border-radius', '10px', 'important');
+      if (!tb.getAttribute('data-sami-wired')) {
+        tb.setAttribute('data-sami-wired', '1');
+        tb.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          if (window.SamiColors) window.SamiColors.toggle();
+        }, true);
+      }
       var kids = tb.children;
       for (var ki = 0; ki < kids.length; ki++) kids[ki].style.setProperty('opacity', '0', 'important');
     }
