@@ -232,6 +232,17 @@
         cb.appendChild(im);
       }
     }
+    // ٢ب) نفس الأيقونة على زر القمر (#themebtn) — inline عشان يتغلب على أي !important في الموقع
+    var tb = h.querySelector('#themebtn, .themebtn');
+    if (tb) {
+      tb.style.setProperty('background-image', 'url("' + ICON + '")', 'important');
+      tb.style.setProperty('background-size', '26px 26px', 'important');
+      tb.style.setProperty('background-repeat', 'no-repeat', 'important');
+      tb.style.setProperty('background-position', 'center', 'important');
+      tb.style.setProperty('border-radius', '10px', 'important');
+      var kids = tb.children;
+      for (var ki = 0; ki < kids.length; ki++) kids[ki].style.setProperty('opacity', '0', 'important');
+    }
     // ٣) شيل أزرار الوضع الليلي والمشاركة من الهيدر (الليل والنهار جوه البانل)
     var btns = h.querySelectorAll('button,a');
     for (var i = 0; i < btns.length; i++) {
