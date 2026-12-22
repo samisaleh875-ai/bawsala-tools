@@ -112,7 +112,10 @@
     var cbtn = document.createElement('button');
     cbtn.type = 'button'; cbtn.setAttribute('data-sami-colors', '1');
     cbtn.setAttribute('aria-label', 'لون الموقع والوضع الليلي'); cbtn.title = 'الألوان';
-    cbtn.innerHTML = IC.colors;
+    var cimg = document.createElement('img');
+    cimg.src = ICON; cimg.alt = ''; cimg.width = 22; cimg.height = 22;
+    cimg.setAttribute('style', 'display:block;width:22px;height:22px;border-radius:50%;object-fit:cover');
+    cbtn.appendChild(cimg);
     cbtn.addEventListener('click', function (e) {
       e.stopPropagation();
       if (window.SamiColors) window.SamiColors.toggle();
@@ -120,6 +123,8 @@
     INFO.colors = window.SamiColors ? 'ok' : 'no-colors-js';
     tools.appendChild(cbtn);
     } else {
+      var exImg = existing.querySelector('img');
+      if (exImg) { exImg.src = ICON; exImg.setAttribute('style','display:block;width:22px;height:22px;border-radius:50%;object-fit:cover'); }
       existing.setAttribute('aria-label', 'لون الموقع والوضع الليلي');
       existing.title = 'الألوان';
       tools.appendChild(existing);
@@ -149,6 +154,8 @@
     } else { INFO.install = 'no-manifest'; }
 
     host.appendChild(tools);
+    var langs = document.querySelectorAll('sami-lang,.sami-lang-btn,#samiLang,#samiLangBtn');
+    for (var li = 0; li < langs.length; li++) { if (langs[li].parentNode) langs[li].parentNode.removeChild(langs[li]); }
     if (HIDE) {
       HIDE.split(',').forEach(function (id) {
         var el = document.getElementById(id.trim());
