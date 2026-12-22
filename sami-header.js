@@ -53,7 +53,12 @@
     + '.stdhdr-left{display:flex!important;align-items:center;gap:8px}'
     + '.stdhdr-left #stdInstall{order:1}'
     + '.stdhdr-left .sh-lang-link{order:2}'
-    + '.stdhdr-left #themebtn{order:3}';
+    + '.stdhdr-left #themebtn{order:3}'
+    + '#stdBar,#stdThumb{display:none!important}'
+    + '.si-fab{position:fixed!important;bottom:16px!important;top:auto!important;left:12px!important;right:auto!important;'
+    + 'width:48px!important;height:48px!important;min-width:48px!important;border-radius:50%!important}'
+    + 'body{padding-bottom:72px!important}'
+    + '@media(max-width:768px){body{padding-bottom:80px!important}}';
   var st = document.createElement('style'); st.id = 'sami-header-css'; st.textContent = CSS + CSS2;
   (document.head || document.documentElement).appendChild(st);
 
