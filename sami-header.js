@@ -176,8 +176,17 @@
       }
       return rank(a) - rank(b);
     });
+    order.sort(function (a, b) {
+      function rank(e) {
+        if (e.hasAttribute('data-sami-colors') || e.id === 'stdColors') return 3;
+        if (e.tagName === 'A') return 2;
+        return 1;
+      }
+      return rank(a) - rank(b);
+    });
     for (var oi = 0; oi < order.length; oi++) tools.appendChild(order[oi]);
-    host.appendChild(tools);
+    var leftCluster = host.querySelector('.stdhdr-left, .tools, .hdr-left');
+    (leftCluster || host).appendChild(tools);
     paintIcons();
     var langs = document.querySelectorAll('sami-lang,.sami-lang-btn,#samiLang,#samiLangBtn');
     for (var li = 0; li < langs.length; li++) { if (langs[li].parentNode) langs[li].parentNode.removeChild(langs[li]); }
@@ -222,6 +231,7 @@
       if (b.hasAttribute('data-sami-colors') || b.classList.contains('sami-brand-ico')) continue;
       var lab = (b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('title') || '');
       if (/الوضع الليلي|النهاري|الليلي|مشاركة|المفضلة|فهرس/.test(lab)) b.style.display = 'none';
+      if (b.id === 'themebtn' || (b.className && String(b.className).indexOf('themebtn') > -1)) b.style.display = 'none';
     }
   }
   function boot() {
