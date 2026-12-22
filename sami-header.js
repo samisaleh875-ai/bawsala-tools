@@ -123,8 +123,11 @@
     INFO.colors = window.SamiColors ? 'ok' : 'no-colors-js';
     tools.appendChild(cbtn);
     } else {
-      var exImg = existing.querySelector('img');
-      if (exImg) { exImg.src = ICON; exImg.setAttribute('style','display:block;width:22px;height:22px;border-radius:50%;object-fit:cover'); }
+      existing.innerHTML = '';
+      var ximg = document.createElement('img');
+      ximg.src = ICON; ximg.alt = ''; ximg.width = 22; ximg.height = 22;
+      ximg.setAttribute('style','display:block;width:22px;height:22px;border-radius:50%;object-fit:cover');
+      existing.appendChild(ximg);
       existing.setAttribute('aria-label', 'لون الموقع والوضع الليلي');
       existing.title = 'الألوان';
       tools.appendChild(existing);
