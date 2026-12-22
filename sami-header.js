@@ -240,10 +240,11 @@
       tb.style.setProperty('background-repeat', 'no-repeat', 'important');
       tb.style.setProperty('background-position', 'center', 'important');
       tb.style.setProperty('border-radius', '10px', 'important');
+      tb.setAttribute('data-sami-colors', '1');
       if (!tb.getAttribute('data-sami-wired')) {
         tb.setAttribute('data-sami-wired', '1');
         tb.addEventListener('click', function (ev) {
-          ev.preventDefault();
+          ev.preventDefault(); ev.stopPropagation();
           var pn = document.querySelector('.sc-panel');
           if (pn) { pn.hidden = !pn.hidden; }
           else if (window.SamiColors) window.SamiColors.toggle();
