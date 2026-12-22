@@ -58,7 +58,12 @@
     + '.si-fab{position:fixed!important;bottom:16px!important;top:auto!important;left:12px!important;right:auto!important;'
     + 'width:48px!important;height:48px!important;min-width:48px!important;border-radius:50%!important}'
     + 'body{padding-bottom:72px!important}'
-    + '@media(max-width:768px){body{padding-bottom:80px!important}}';
+    + '@media(max-width:768px){body{padding-bottom:80px!important}}'
+    + '#themebtn,[data-sami-colors],#stdColors{position:relative!important}'
+    + '#themebtn::after,[data-sami-colors]::after,#stdColors::after{'
+    + 'content:"";position:absolute;inset-inline-end:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;'
+    + 'background:conic-gradient(#b3893f 0 25%,#0d6b52 0 50%,#1b6d8c 0 75%,#c25b74 0 100%);'
+    + 'border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}';
   var st = document.createElement('style'); st.id = 'sami-header-css'; st.textContent = CSS + CSS2;
   (document.head || document.documentElement).appendChild(st);
 
