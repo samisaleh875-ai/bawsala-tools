@@ -132,14 +132,14 @@
     }
 
     // ٢) اللغات
-    if (LANG) {
+    if (LANG && LANG !== 'existing') {
       var l = document.createElement('a');
       l.href = LANG; l.setAttribute('aria-label', 'اللغات'); l.title = 'اللغات'; l.innerHTML = IC.lang;
       tools.appendChild(l); INFO.lang = LANG;
     } else { INFO.lang = 'none'; }
 
     // ٣) تثبيت التطبيق
-    var canInstall = hasManifest() || !!INSTALL;
+    var canInstall = (hasManifest() || !!INSTALL) && INSTALL !== 'existing';
     if (canInstall) {
       var ib = document.createElement('button');
       ib.type = 'button'; ib.setAttribute('aria-label', 'تثبيت التطبيق'); ib.title = 'تثبيت التطبيق'; ib.innerHTML = IC.install;
@@ -151,7 +151,7 @@
       });
       tools.appendChild(ib);
       INFO.install = deferredPrompt ? 'prompt-ready' : (INSTALL ? 'link' : 'manifest');
-    } else { INFO.install = 'no-manifest'; }
+    } else { INFO.install = INSTALL === 'existing' ? 'existing' : 'no-manifest'; }
 
     host.appendChild(tools);
     var langs = document.querySelectorAll('sami-lang,.sami-lang-btn,#samiLang,#samiLangBtn');
