@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://bawsala-tools.pages.dev/sitemap.xml
+Sitemap: https://samisaleh875-ai.github.io/bawsala-tools/sitemap.xml
 
 Disallow: /s/
 Disallow: /search/
