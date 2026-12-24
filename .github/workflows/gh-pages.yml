@@ -1,6 +1,6 @@
 name: gh-pages
 
-# نشر bawsala-tools على GitHub Pages تحت /bawsala/ — إعادة كتابة المسارات المطلقة والـcanonical.
+# نشر bawsala-tools على GitHub Pages تحت /bawsala-tools/ — إعادة كتابة المسارات المطلقة والـcanonical.
 on:
   push:
     branches: [main]
@@ -27,8 +27,8 @@ jobs:
           rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.wrangler' --exclude 'functions'
           python3 - <<'PYEOF'
           import glob, re, urllib.parse
-          P = '/bawsala'
-          NEW = 'https://samisaleh875-ai.github.iobawsala'
+          P = '/bawsala-tools'
+          NEW = 'https://samisaleh875-ai.github.iobawsala-tools'
           OLD = 'https://bawsala-tools.pages.dev'
           n = 0
           for f in glob.glob('out/**/*', recursive=True):
@@ -41,9 +41,9 @@ jobs:
               o = s
               if OLD:
                   s = s.replace(OLD, NEW)
-              s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|bawsala/)', r'\1="' + P + '/', s)
-              s = re.sub(r'url\(/(?!/|bawsala/)', 'url(' + P + '/', s)
-              s = re.sub(r"(['\"`])/(?!/|bawsala/)([A-Za-z0-9_.-]+)", r"\1" + P + r"/\2", s)
+              s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|bawsala-tools/)', r'\1="' + P + '/', s)
+              s = re.sub(r'url\(/(?!/|bawsala-tools/)', 'url(' + P + '/', s)
+              s = re.sub(r"(['\"`])/(?!/|bawsala-tools/)([A-Za-z0-9_.-]+)", r"\1" + P + r"/\2", s)
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
           print('اتعدل:', n)
