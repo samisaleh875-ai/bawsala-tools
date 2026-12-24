@@ -3,7 +3,7 @@
   "package": "dev.bawsala.tools",
   "versionName": "1.0.0",
   "versionCode": 1,
-  "apk": "/bawsala-tools/download/bawsala-1.0.0.apk",
+  "apk": "/bawsala-tools/app.apk",
   "bytes": 41856,
   "sha256": "5273868f2f3c50d82fbf401600e2bf3a31ff0ba41ad80994589f7f9b51f7813f",
   "updated": "2026-12-24"
