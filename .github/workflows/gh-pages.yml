@@ -59,6 +59,21 @@ jobs:
             if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
           done < <(find out -name '*.js' -type f)
           exit $fail
+      - name: بصمة البناء + رقم نسخة الـservice worker
+        run: |
+          set -euo pipefail
+          BID="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          printf '{"build":"%s","at":"%s"}\n' "$BID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > out/build.json
+          python3 - "$BID" <<'PYEOF'
+          import re, sys, os
+          bid = sys.argv[1]
+          if os.path.exists('out/sw.js'):
+              s = open('out/sw.js', encoding='utf-8').read()
+              s2 = re.sub(r"var V\s*=\s*'[^']*'", "var V='bs-%s'" % bid, s, count=1)
+              if s2 != s:
+                  open('out/sw.js', 'w', encoding='utf-8').write(s2)
+                  print('service worker version -> bs-' + bid)
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
