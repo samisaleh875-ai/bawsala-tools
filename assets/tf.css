@@ -1,0 +1,136 @@
+/* بوصلة — تنسيق الصفحة الرئيسية بنمط دليل الأدوات (Toolify-like)
+   ملف مستقل: لا يغيّر ألوان الموقع ولا أيقوناته، فقط ترتيب البطاقات والصفوف. */
+
+/* ---------- العنوان الرئيسي والعدّاد والسيرش ---------- */
+.tf-hero { padding: 40px 0 6px; text-align: center; }
+.tf-hero h1 { font-size: 40px; line-height: 1.35; font-weight: 800; letter-spacing: -.4px; max-width: 880px; margin: 0 auto; }
+.tf-hero h1 em { font-style: normal; background: linear-gradient(120deg, var(--brand), var(--brand2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.tf-stats { margin: 12px auto 0; color: var(--mut); font-size: 15.5px; font-weight: 700; }
+.tf-stats b { color: var(--ink); font-weight: 800; }
+
+.tf-search { position: relative; max-width: 720px; margin: 20px auto 0; display: flex; align-items: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 6px 8px; }
+.tf-search input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: none; color: var(--ink); font-family: inherit; font-size: 17px; padding: 12px 10px; }
+.tf-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.tf-search button { flex: 0 0 auto; width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--brand); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.tf-search button svg { width: 21px; height: 21px; }
+.tf-search button:hover { background: var(--brand2); }
+
+.tf-quick { margin: 14px auto 0; color: var(--mut); font-size: 13.5px; font-weight: 700; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.tf-quick a { color: var(--mut); }
+.tf-quick a:hover { color: var(--brand); text-decoration: none; }
+.tf-quick span { opacity: .45; }
+
+/* ---------- شريط أدواتي ---------- */
+.tf-mytools { max-width: 1080px; margin: 18px auto 0; padding: 0 18px; }
+.tf-my-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px 12px; box-shadow: var(--shadow); }
+.tf-my-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.tf-my-head h2 { font-size: 18px; font-weight: 800; }
+.tf-add { border: 1px solid var(--line2); background: var(--bg2); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.tf-add:hover { border-color: var(--brand); color: var(--brand); }
+.tf-my-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tf-my-item { width: 78px; text-align: center; padding: 4px 2px; border-radius: 12px; }
+.tf-my-item:hover { background: var(--brandsoft); text-decoration: none; }
+.tf-my-item .lg { width: 46px; height: 46px; border-radius: 14px; margin: 0 auto; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px; }
+.tf-my-item .nm { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tf-my-add { width: 46px; height: 46px; margin-top: 4px; border-radius: 14px; border: 1.5px dashed var(--line2); background: none; color: var(--mut); font-size: 22px; line-height: 1; cursor: pointer; }
+.tf-my-add:hover { border-color: var(--brand); color: var(--brand); }
+.tf-my-note { margin: 10px 0 0; color: var(--mut); font-size: 12.5px; }
+
+/* ---------- الفلاتر السريعة ---------- */
+.tf-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; }
+.tf-chip { border: 1px solid var(--line2); background: var(--card); color: var(--mut); border-radius: 999px; padding: 7px 15px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.tf-chip:hover { border-color: var(--brand); color: var(--brand); }
+.tf-chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tf-chipnote { flex: 1 1 220px; margin: 0; color: var(--mut); font-size: 12.5px; }
+.tf-chipnote:empty { display: none; }
+
+/* ---------- العمودان: البطاقات + أخبار تقنية ---------- */
+.tf-layout { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 22px; align-items: start; }
+.tf-left { min-width: 0; }
+
+.tf-side { position: sticky; top: 74px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 15px; box-shadow: var(--shadow); }
+.tf-side h2 { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+.tf-side h2 svg { color: var(--brand); }
+.tf-news { list-style: none; margin: 0; padding: 0; }
+.tf-news li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13px; line-height: 1.6; }
+.tf-news li:last-child { border-bottom: 0; }
+.tf-news a { color: var(--ink); font-weight: 700; }
+.tf-news a:hover { color: var(--brand); text-decoration: none; }
+.tf-news small { display: block; margin-top: 2px; color: var(--mut); font-size: 11.5px; font-weight: 700; }
+.tf-more { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; }
+
+/* ---------- بطاقة الأداة: شعار + اسم + وصف سطر واحد ---------- */
+.grid.tf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 12px; margin-top: 14px; }
+.card.tcard { display: flex; flex-direction: row; align-items: flex-start; gap: 11px; padding: 13px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); box-shadow: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card.tcard:hover { border-color: var(--brand); box-shadow: var(--shadow); transform: translateY(-1px); }
+.tc-logo { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; }
+.tc-logo:hover { text-decoration: none; }
+.tc-main { flex: 1 1 auto; min-width: 0; }
+.card.tcard h3 { font-size: 15.5px; font-weight: 800; line-height: 1.35; margin: 0 0 3px; padding-inline-end: 16px; }
+.card.tcard h3 a { color: var(--ink); }
+.card.tcard h3 a:hover { color: var(--brand); text-decoration: none; }
+.card.tcard .tc-desc { margin: 0; color: var(--mut); font-size: 12.8px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-foot { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; margin-top: 8px; overflow: hidden; }
+.tc-foot .tc-site { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.tcard .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 800; white-space: nowrap; }
+.tc-site { font-size: 11.5px; font-weight: 800; color: var(--brand); }
+.tc-site:hover { text-decoration: none; }
+.tc-play { display: inline-flex; align-items: center; vertical-align: middle; margin-inline-start: 5px; color: var(--mut); }
+.tc-play:hover { color: var(--ok); }
+.tc-save { position: absolute; top: 7px; inset-inline-end: 7px; border: 0; background: none; color: var(--line2); font-size: 15px; line-height: 1; cursor: pointer; padding: 2px; }
+.card.tcard { position: relative; }
+.tc-save:hover { color: var(--brand); }
+.tc-save.on { color: #f59e0b; }
+
+/* ---------- تصنيفات الهيدر ---------- */
+.navdrop { position: relative; display: inline-block; }
+.navdrop summary { list-style: none; cursor: pointer; color: var(--mut); font-weight: 700; font-size: 15px; padding: 6px 11px; border-radius: 999px; }
+.navdrop summary::-webkit-details-marker { display: none; }
+.navdrop[open] summary, .navdrop summary:hover { color: var(--brand); background: var(--brandsoft); }
+.navdrop .drop2 { position: absolute; top: 126%; inset-inline-start: 0; z-index: 70; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow2); padding: 8px; min-width: 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.navdrop .drop2 a { display: block; padding: 7px 10px; border-radius: 9px; color: var(--ink); font-weight: 700; font-size: 13.5px; }
+.navdrop .drop2 a:hover { background: var(--brandsoft); color: var(--brand); text-decoration: none; }
+
+/* ---------- الشاشات ---------- */
+@media (max-width: 980px) {
+  .tf-layout { grid-template-columns: minmax(0, 1fr); }
+  .tf-side { position: static; order: -1; }
+  .tf-news li:nth-child(n+6) { display: none; }
+}
+@media (max-width: 700px) {
+  .tf-hero { padding: 22px 0 4px; }
+  .tf-hero h1 { font-size: 24px; line-height: 1.4; }
+  .tf-stats { font-size: 13.5px; margin-top: 8px; }
+  .tf-search { margin-top: 14px; border-radius: 16px; }
+  .tf-search input { font-size: 15px; padding: 10px 6px; }
+  .tf-search button { width: 42px; height: 42px; border-radius: 12px; }
+  .tf-quick { font-size: 12.5px; gap: 6px; }
+  .tf-my-box { padding: 12px 12px 10px; border-radius: 16px; }
+  .tf-my-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .tf-my-row::-webkit-scrollbar { display: none; }
+  .tf-my-item { flex: 0 0 auto; width: 70px; }
+  .tf-my-add { flex: 0 0 auto; }
+  .tf-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .tf-chips::-webkit-scrollbar { display: none; }
+  .tf-chip { flex: 0 0 auto; font-size: 13px; padding: 6px 13px; }
+  .tf-chipnote { display: none; }
+  .grid.tf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card.tcard { padding: 10px; gap: 8px; border-radius: 13px; }
+  .tc-logo { width: 34px; height: 34px; border-radius: 11px; font-size: 14px; }
+  .card.tcard h3 { font-size: 13.5px; }
+  .card.tcard .tc-desc { font-size: 11.5px; }
+  .card.tcard .badge { font-size: 9px; padding: 2px 6px; }
+  .card.tcard .tc-site { font-size: 10px; }
+  .tc-foot { flex-wrap: wrap; gap: 4px; }
+  .tf-news li:nth-child(n+4) { display: none; }
+}
+@media (max-width: 380px) {
+  .grid.tf-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- الأيقونات: بعض الأيقونات تُستبدل بأيقونات الموقع العامة، فنضبط رسمها هنا ---------- */
+.tf-search button svg, .tf-side h2 svg, .tc-play svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tf-search button svg { stroke-width: 2.2; }
+
+/* ---------- شريط الفلاتر اللاصق القديم: مكرَّر مع صف الفلاتر السريعة، فنخفيه في الرئيسية ---------- */
+.hbar { display: none !important; }
