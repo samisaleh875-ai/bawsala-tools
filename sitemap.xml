@@ -303,7 +303,6 @@
 <url><loc>https://bawsala-tools.pages.dev/en/tools/pixlr/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/en/tools/pixverse/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/en/tools/playgroundai/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-<url><loc>https://bawsala-tools.pages.dev/en/tools/playht/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/en/tools/podcast-adobe/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/en/tools/poe/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/en/tools/postman/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -771,7 +770,6 @@
 <url><loc>https://bawsala-tools.pages.dev/tools/pixverse/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/plane/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/playgroundai/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://bawsala-tools.pages.dev/tools/playht/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/podcast-adobe/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/poe/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/poeditor/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -807,7 +805,6 @@
 <url><loc>https://bawsala-tools.pages.dev/tools/riffusion/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/riverside/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/roadmapsh/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-<url><loc>https://bawsala-tools.pages.dev/tools/routine/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/rows/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/runway/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/tools/rytr/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
@@ -963,4 +960,13 @@
 <url><loc>https://bawsala-tools.pages.dev/en/news/gemini-agent-proactive/</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/news/gemini-helium/</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://bawsala-tools.pages.dev/en/news/gemini-helium/</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/davinci-resolve/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/filmora/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/obs-studio/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/stable-diffusion/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/wan/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/lossless-cut/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/subtitle-edit/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/whisperx/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bawsala-tools.pages.dev/tools/piper/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
