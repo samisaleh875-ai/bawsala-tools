@@ -7,7 +7,36 @@
     var s = document.getElementsByTagName('script');
     for (var i = s.length - 1; i >= 0; i--) { if (/sami-lang\.js/.test(s[i].src || '')) return s[i]; }
     return null;
-  })();
+  
+  /* lang-map: الزرار يظهر بس لو الصفحة ليها توأم إنجليزي موجود فعلاً.
+     الملف بيتولّد آليًا من محتوى الموقع. لو الملف ما وصلش، الزرار يفضل ظاهر (fail-open). */
+  try {
+    var mapUrl = me.getAttribute('data-map') || '/lang-map.json';
+    var key = location.pathname.replace(/\/+$/, '') + '/';
+    var drop = function (arr) {
+      if (!arr || typeof arr.length !== 'number') return;
+      if (arr.indexOf(key) === -1 && host.parentNode) host.parentNode.removeChild(host);
+    };
+    var cached = null;
+    try { cached = sessionStorage.getItem('samiLangMap'); } catch (e2) {}
+    if (cached) {
+      try { drop(JSON.parse(cached)); } catch (e3) {}
+    } else {
+      var xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4 || xhr.status !== 200) return;
+        try {
+          var d = JSON.parse(xhr.responseText);
+          var arr = d && d.paths ? d.paths : d;
+          try { sessionStorage.setItem('samiLangMap', JSON.stringify(arr)); } catch (e4) {}
+          drop(arr);
+        } catch (e5) {}
+      };
+      xhr.open('GET', mapUrl, true);
+      xhr.send();
+    }
+  } catch (e) {}
+})();
   if (!me || me.getAttribute('data-built') === '1') return;
   me.setAttribute('data-built', '1');
 
