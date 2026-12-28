@@ -149,13 +149,7 @@
    lang-map.json بيتولّد آليًا من محتوى الموقع. لو الملف ما وصلش، الزرار يفضل زي ما هو. */
 (function () {
   try {
-    var me = document.currentScript || (function () {
-      var s = document.getElementsByTagName('script');
-      for (var i = s.length - 1; i >= 0; i--) { if (/navbtns\.js/.test(s[i].src || '')) return s[i]; }
-      return null;
-    })();
-    var base = '';
-    if (me && me.src) { var m = me.src.match(/^(https?:\/\/[^/]+\/[^/]+)/); if (m) base = new URL(me.src).pathname.replace(/\/assets\/.*$/, ''); }
+    var base = '/bawsala-tools';
     var key = location.pathname;
     if (base && key.indexOf(base) === 0) key = key.slice(base.length);
     if (key.charAt(0) !== '/') key = '/' + key;
