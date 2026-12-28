@@ -144,3 +144,53 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* lang-guard: زرار اللغة يظهر بس لو الصفحة ليها توأم إنجليزي موجود فعلاً.
+   lang-map.json بيتولّد آليًا من محتوى الموقع. لو الملف ما وصلش، الزرار يفضل زي ما هو. */
+(function () {
+  try {
+    var me = document.currentScript || (function () {
+      var s = document.getElementsByTagName('script');
+      for (var i = s.length - 1; i >= 0; i--) { if (/navbtns\.js/.test(s[i].src || '')) return s[i]; }
+      return null;
+    })();
+    var base = '';
+    if (me && me.src) { var m = me.src.match(/^(https?:\/\/[^/]+\/[^/]+)/); if (m) base = new URL(me.src).pathname.replace(/\/assets\/.*$/, ''); }
+    var key = location.pathname;
+    if (base && key.indexOf(base) === 0) key = key.slice(base.length);
+    if (key.charAt(0) !== '/') key = '/' + key;
+    key = key.replace(/\/+$/, '') + '/';
+    var hide = function (arr) {
+      if (!arr || typeof arr.indexOf !== 'function') return;
+      if (arr.indexOf(key) !== -1) return;
+      var menus = document.querySelectorAll('.langmenu');
+      for (var i = 0; i < menus.length; i++) {
+        var links = menus[i].querySelectorAll('a[hreflang]');
+        var removed = 0;
+        for (var j = 0; j < links.length; j++) {
+          var code = links[j].getAttribute('hreflang');
+          var isCur = links[j].className.indexOf('cur') !== -1;
+          if (!isCur) { links[j].parentNode.removeChild(links[j]); removed++; }
+        }
+        if (removed && menus[i].querySelectorAll('a[hreflang]:not(.cur)').length === 0) {
+          menus[i].style.display = 'none';
+        }
+      }
+    };
+    var cached = null;
+    try { cached = sessionStorage.getItem('samiLangMap'); } catch (e1) {}
+    if (cached) { try { hide(JSON.parse(cached)); } catch (e2) {} return; }
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4 || xhr.status !== 200) return;
+      try {
+        var d = JSON.parse(xhr.responseText);
+        var arr = d && d.paths ? d.paths : d;
+        try { sessionStorage.setItem('samiLangMap', JSON.stringify(arr)); } catch (e3) {}
+        hide(arr);
+      } catch (e4) {}
+    };
+    xhr.open('GET', (base || '') + '/lang-map.json', true);
+    xhr.send();
+  } catch (e) {}
+})();
