@@ -41,6 +41,8 @@ jobs:
               o = s
               if OLD:
                   s = s.replace(OLD, NEW)
+              # ترقية رقم نسخة navbtns — كسر كاش المتصفح بعد إضافة lang-guard
+              s = s.replace('navbtns.js?v=10', 'navbtns.js?v=11')
               s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|bawsala-tools/)', r'\1="' + P + '/', s)
               s = re.sub(r'url\(/(?!/|bawsala-tools/)', 'url(' + P + '/', s)
               s = re.sub(r"(['\"`])/(?!/|bawsala-tools/)([A-Za-z0-9_.-]+)", r"\1" + P + r"/\2", s)
