@@ -184,7 +184,7 @@
         hide(arr);
       } catch (e4) {}
     };
-    xhr.open('GET', (base || '') + '/lang-map.json', true);
+    xhr.open('GET', '/lang-map.json', true);  /* البناء بيحوّلها لمسار الموقع */
     xhr.send();
   } catch (e) {}
 })();
