@@ -53,6 +53,13 @@ jobs:
           if [ -f out/index.html ]; then :; fi
           touch out/.nojekyll
           echo "ملفات: $(find out -type f | wc -l)"
+      - name: عدّادات الأدوات — تُحسب من الأقسام نفسها
+        run: |
+          set -euo pipefail
+          # المصدر الوحيد: كروت الأدوات في صفحات الأقسام. السكربت يكتب الرقم في
+          # فوتر كل الصفحات، وهيرو الرئيسية، وكارت كل قسم، وسطر كل قسم،
+          # وnumberOfItems في البيانات المنظّمة — فمستحيل يتعارضوا تاني.
+          python3 .github/scripts/counters.py out
       - name: فحص صياغة كل JS قبل النشر
         run: |
           set -euo pipefail
