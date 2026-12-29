@@ -39,10 +39,10 @@
     (byCat[t[2]] = byCat[t[2]] || []).push(t);
   });
 
-  var PRICE = { free: "b-free", freemium: "b-freemium", trial: "b-trial", paid: "b-paid" };
+  var PRICE = { free: "b-free", freemium: "b-freemium", trial: "b-trial", paid: "b-paid", unk: "b-unk" };
   var PRICE_LABEL = AR
-    ? { free: "مجاني بالكامل", freemium: "مجاني بحدود", trial: "تجربة مجانية", paid: "مدفوع" }
-    : { free: "Free", freemium: "Freemium", trial: "Trial", paid: "Paid" };
+    ? { free: "مجاني بالكامل", freemium: "مجاني بحدود", trial: "تجربة مجانية", paid: "مدفوع", unk: "مش موثّق" }
+    : { free: "Free", freemium: "Freemium", trial: "Trial", paid: "Paid", unk: "Unverified" };
 
   function badge(price) {
     var b = document.createElement("span");
@@ -108,6 +108,17 @@
     all.className = "tall";
     all.href = pre + "/category/" + cat + "/";
     all.textContent = T.all + " " + catLabel + " (" + num((byCat[cat] || []).length) + ") ←";
+    /* الأرقام الرسمية من نفس مصدر عدّاد الموقع (data/cat-counts.json) — تُكتب فوق
+       أي رقم محسوب من الفهرس المحلي، فمستحيل يختلف عن عدد أدوات صفحة القسم. */
+    try {
+      fetch("/data/cat-counts.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+        var m = (d && (d[L] || d.ar)) || null;
+        var n = (m && m.categories) ? m.categories[cat] : null;
+        if (typeof n !== "number") return;
+        sub.textContent = T.sub(num(n - 1), catLabel);
+        all.textContent = T.all + " " + catLabel + " (" + num(n) + ") ←";
+      }).catch(function () {});
+    } catch (e) {}
     wrap.appendChild(h2); wrap.appendChild(sub); wrap.appendChild(grid); wrap.appendChild(all);
     sec.appendChild(wrap);
     var art = document.querySelector("article.body");
