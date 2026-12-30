@@ -27,7 +27,7 @@
 | البند | القيمة |
 |---|---|
 | مشروع Cloudflare Pages | **`bawsala-tools`** |
-| الدومين | `bawsala-tools.pages.dev` |
+| الدومين | `samisaleh875-ai.github.io/bawsala-tools` |
 | الفرع | `main` |
 | المسار | الجذر |
 | اللي بينشر | النشر المباشر (البوابة) — المستودع ده مرآة |

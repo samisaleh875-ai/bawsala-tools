@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | الموقع | بوصلة |
-| الرابط الحيّ | https://bawsala-tools.pages.dev |
+| الرابط الحيّ | https://samisaleh875-ai.github.io/bawsala-tools |
 | مشروع Cloudflare | `bawsala-tools` |
 | الريبو | https://github.com/samisaleh875-ai/bawsala-tools |
 | آخر نشرة | 555dd54f |

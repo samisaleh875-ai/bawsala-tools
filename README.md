@@ -1,6 +1,6 @@
 # بوصلة
 
-**الموقع الحيّ:** https://bawsala-tools.pages.dev
+**الموقع الحيّ:** https://samisaleh875-ai.github.io/bawsala-tools
 **الاستضافة:** Cloudflare Pages — اسم المشروع `bawsala-tools`
 **المستودع ده هو المصدر:** أي تعديل على الموقع يبدأ من هنا، والنشر من هنا. مفيش تعديل مباشر على Cloudflare بعد كده.
 
@@ -12,7 +12,7 @@ npx wrangler pages deploy . --project-name bawsala-tools --branch main
 ```
 
 محتاج توكن Cloudflare بصلاحية **Cloudflare Pages: Edit**. التوكن في خزنة سامي، ومش موجود في المستودع.
-اللينك `https://bawsala-tools.pages.dev` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
+اللينك `https://samisaleh875-ai.github.io/bawsala-tools` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
 
 **مفيش نشر تلقائي مع كل push.** النشر قرار بيتاخد بالأمر اللي فوق.
 
