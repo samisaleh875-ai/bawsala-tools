@@ -9,7 +9,9 @@
   var APK = "";
   function day(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
   function ar(n){return String(n).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c];});}
-  function el(id){return document.getElementById(id);}
+  /* ١ يناير ٢٠٢٧: الصفحات فيها العنصر بالمعرّف bs-count مش samiCounts —
+     فالسكربت ما كانش بيلاقيه والعدّاد كان بيفضل فاضي. */
+  function el(id){return document.getElementById(id)||document.getElementById("bs-count");}
   function hide(){var b=el("samiCounts");if(b)b.hidden=true;}
   function paint(v,d){
     var box=el("samiCounts"); if(!box) return;
