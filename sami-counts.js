@@ -15,6 +15,9 @@
   function hide(){var b=el("samiCounts");if(b)b.hidden=true;}
   function paint(v,d){
     var box=el("samiCounts"); if(!box) return;
+    /* ١ يناير ٢٠٢٧: فيه عنصر تاني فاضي في الصفحة (#bs-count) — بيتشال عشان
+       مايبقاش فيه عنصرين عدّاد، واحد مليان وواحد فاضي. */
+    try{var dup=document.getElementById("bs-count"); if(dup&&dup!==box&&!dup.textContent.trim()) dup.hidden=true;}catch(e){}
     var parts=[];
     if(v!==null) parts.push("زوار الموقع: "+ar(v));
     if(d!==null) parts.push("تنزيلات التطبيق: "+ar(d));
