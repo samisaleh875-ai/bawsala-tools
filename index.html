@@ -179,7 +179,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
    المتغيّرات (تتحدد قبل تحميل الملف):
    window.STDHDR = {
      name:'جَنَّة القُرءَان', icon:'/brand/jannat-v1/icon-192.png',
-     search:'/search.html', index:'/quran/', install:'/apps.html',
+     search:'/search/', index:'/quran/', install:'/apps.html',
      themeKey:'jq_theme', palettes:{bronze:'برونزي',gold:'ذهبي',emerald:'زمردي',sky:'سماوي'}
    }; */
 (function () {
@@ -273,11 +273,11 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
   /* 7) البحث */
   var form = $('stdSearchForm');
   if (form) {
-    form.action = C.search || '/search.html';
+    form.action = C.search || '/search/';
     form.addEventListener('submit', function (e) {
       var q = ($('stdQ').value || '').trim();
       if (!q) { e.preventDefault(); return; }
-      form.action = (C.search || '/search.html') + '?q=' + encodeURIComponent(q);
+      form.action = (C.search || '/search/') + '?q=' + encodeURIComponent(q);
     });
   }
 
